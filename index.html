@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garden Bistro — Garden Restaurant &amp; Events in Uttara, Dhaka</title>
+  <meta name="description" content="Garden Bistro is a slow, green garden lounge in Uttara, Dhaka — seasonal food, a juice bar, movie nights, workshops, and a shaded courtyard for quiet hours.">
+  <meta name="theme-color" content="#1f3d2b">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Garden Bistro — Garden Restaurant &amp; Events in Uttara, Dhaka">
+  <meta property="og:description" content="Seasonal food, movie nights, workshops, and quiet green hours under the trees in Uttara, Dhaka.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon: simple leaf-green monogram "G" -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3d2b'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23f7f3ea'%3EG%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Tokens ---------- */
+    :root {
+      --green: #1f3d2b;
+      --green-deep: #12261a;
+      --green-soft: #2f5d42;
+      --cream: #f7f3ea;
+      --cream-2: #efe8da;
+      --clay: #9a4b2a;
+      --clay-bright: #b5623c;
+      --ink: #2a2a26;
+      --muted: #66645b;
+      --line: rgba(31, 61, 43, 0.14);
+      --serif: 'Fraunces', 'Playfair Display', Georgia, serif;
+      --sans: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --header-h: 64px;
+      --radius: 14px;
+    }
+    @media (min-width: 900px) {
+      :root { --header-h: 78px; }
+    }
+
+    /* ---------- Reset / base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    [hidden] { display: none !important; }
+    img { max-width: 100%; height: auto; display: block; }
+    figure { margin: 0; }
+    address { font-style: normal; }
+    button { font: inherit; }
+    a { color: var(--green); }
+    a:hover { color: var(--green-soft); }
+    ::selection { background: rgba(181, 98, 60, 0.25); }
+
+    :focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: 3px;
+    }
+    .hero :focus-visible,
+    .site-header:not(.is-solid) :focus-visible { outline-color: #fff; }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 300;
+      background: var(--green);
+      color: var(--cream);
+      padding: 0.75rem 1rem;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus { top: 0; color: var(--cream); }
+
+    .no-scroll { overflow: hidden; }
+
+    /* ---------- Layout utilities ---------- */
+    .container {
+      width: min(1160px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+    main { padding-top: var(--header-h); }
+
+    .section { padding: clamp(3.5rem, 8vw, 7rem) 0; }
+    .section-head { max-width: 720px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+    .section-head.center { margin-inline: auto; text-align: center; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.6em;
+      color: var(--green);
+    }
+    .h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); }
+    .h2 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); }
+    .h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 700;
+      margin: 0 0 0.9rem;
+    }
+    .lead {
+      font-size: clamp(1rem, 1.6vw, 1.12rem);
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 0;
+    }
+    .center { text-align: center; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-primary { background: var(--green); color: var(--cream); }
+    .btn-primary:hover { background: var(--green-deep); color: var(--cream); }
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, 0.6);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .btn-outline { border-color: var(--green); color: var(--green); background: transparent; }
+    .btn-outline:hover { background: var(--green); color: var(--cream); }
+    .btn-small { padding: 0.7rem 1.1rem; font-size: 0.86rem; }
+    .btn-text {
+      background: none;
+      border: 0;
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-text:hover { color: var(--clay); }
+
+    /* ---------- Reveal animations ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      color: var(--ink);
+      transition: background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+    }
+    .site-header:not(.is-solid) { color: #fff; }
+    .site-header:not(.is-solid) .brand,
+    .site-header:not(.is-solid) .primary-nav a:not(.nav-cta) {
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+    }
+    .site-header.is-solid {
+      background: rgba(247, 243, 234, 0.96);
+      box-shadow: 0 1px 0 var(--line);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .site-header.nav-open {
+      background: rgba(247, 243, 234, 0.99);
+      color: var(--ink);
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    .header-inner {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: inherit;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; color: inherit; }
+    .brand-mark { width: 28px; height: 28px; flex: none; }
+    .site-header.is-solid .brand { color: var(--green); }
+
+    .nav-toggle {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: 0;
+      padding: 0.5rem;
+      cursor: pointer;
+      color: inherit;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .site-header.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .site-header.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    .site-header.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .primary-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0.75rem 1.25rem 1.5rem;
+      background: var(--cream);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 24px 40px rgba(15, 30, 20, 0.18);
+      max-height: calc(100svh - var(--header-h));
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+      text-shadow: none;
+    }
+    .site-header.nav-open .primary-nav {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    .primary-nav a {
+      display: block;
+      padding: 0.85rem 0.1rem;
+      border-bottom: 1px solid rgba(31, 61, 43, 0.08);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .primary-nav a:last-child { border-bottom: 0; }
+    .primary-nav a:not(.nav-cta).is-active { color: var(--clay); }
+    .primary-nav .nav-cta {
+      display: block;
+      text-align: center;
+      margin-top: 0.75rem;
+      padding: 0.9rem 1rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--cream);
+    }
+    .primary-nav .nav-cta:hover { background: var(--green-deep); color: var(--cream); }
+
+    @media (min-width: 900px) {
+      .nav-toggle { display: none; }
+      .primary-nav {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.7rem;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        max-height: none;
+        overflow: visible;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      .primary-nav a {
+        display: inline-block;
+        padding: 0.2rem 0;
+        border: 0;
+        font-size: 0.95rem;
+        color: inherit;
+      }
+      .primary-nav a:not(.nav-cta):hover { color: var(--clay); }
+      .primary-nav a:not(.nav-cta).is-active { color: var(--clay); }
+      .primary-nav a:not(.nav-cta).is-active::after {
+        content: '';
+        display: block;
+        height: 2px;
+        margin-top: 2px;
+        border-radius: 2px;
+        background: currentColor;
+      }
+      .primary-nav .nav-cta {
+        margin: 0;
+        padding: 0.62rem 1.15rem;
+      }
+      .site-header:not(.is-solid) .primary-nav a:not(.nav-cta) { color: #fff; }
+      .site-header:not(.is-solid) .primary-nav a:not(.nav-cta):hover,
+      .site-header:not(.is-solid) .primary-nav a:not(.nav-cta).is-active { color: #fff; }
+    }
+
+    /* ---------- Hero ---------- */
+    .page[data-page="home"] .hero {
+      margin-top: calc(var(--header-h) * -1);
+      padding-top: calc(var(--header-h) + 2.5rem);
+    }
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: clamp(3rem, 8vh, 5rem);
+      overflow: hidden;
+      background: var(--green);
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 30, 20, 0.38) 0%,
+        rgba(15, 30, 20, 0.16) 32%,
+        rgba(15, 30, 20, 0.74) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      max-width: 800px;
+    }
+    .hero-eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0 0 1rem;
+    }
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(3rem, 11vw, 5.8rem);
+      line-height: 0.98;
+      margin: 0 0 0.25em;
+      text-wrap: balance;
+    }
+    .hero-sub {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.93);
+      max-width: 620px;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.8rem;
+    }
+    .hero-meta {
+      margin-top: 1.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.74);
+      font-weight: 600;
+    }
+
+    /* ---------- Welcome split ---------- */
+    .split { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 900px) {
+      .split { grid-template-columns: 1.05fr 0.95fr; gap: 4.5rem; }
+    }
+    .split-media { background: var(--green-soft); border-radius: 18px; overflow: hidden; }
+    .split-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .split-copy p { color: var(--muted); }
+    .split-copy .eyebrow { color: var(--clay); }
+
+    .fact-list {
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .fact-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      font-size: 0.94rem;
+    }
+    .fact-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50% 0 50% 50%;
+      background: var(--clay-bright);
+      transform: rotate(45deg);
+    }
+
+    /* ---------- Highlights ---------- */
+    .highlights-section { background: var(--cream-2); }
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+    @media (min-width: 800px) {
+      .highlights { grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+    }
+    .highlight {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.35rem 1.25rem;
+    }
+    .highlight svg {
+      width: 30px;
+      height: 30px;
+      color: var(--green-soft);
+      margin-bottom: 0.8rem;
+    }
+    .highlight h3 { font-size: 1.12rem; margin-bottom: 0.35rem; }
+    .highlight p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* ---------- Event cards ---------- */
+    .event-grid { display: grid; gap: 1.25rem; }
+    @media (min-width: 640px) {
+      .event-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 920px) {
+      .event-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+      .event-grid.event-grid-full { grid-template-columns: repeat(2, 1fr); }
+    }
+    .event-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(31, 61, 43, 0.12);
+    }
+    .event-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--green);
+    }
+    .event-media img { width: 100%; height: 100%; object-fit: cover; }
+    .date-badge {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      min-width: 54px;
+      min-height: 50px;
+      padding: 0.45rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      text-align: center;
+      background: var(--cream);
+      color: var(--green);
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+    .date-day { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; }
+    .date-month {
+      margin-top: 0.2rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--clay);
+    }
+    .date-badge--text {
+      padding: 0.6rem 0.8rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .event-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.35rem 1.3rem 1.5rem;
+    }
+    .event-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--clay);
+      margin: 0 0 0.35rem;
+    }
+    .event-title { font-size: 1.32rem; margin: 0 0 0.3rem; }
+    .event-time { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin: 0 0 0.7rem; }
+    .event-desc { font-size: 0.91rem; color: var(--muted); margin: 0; }
+    .event-body .btn { margin-top: auto; align-self: flex-start; padding-top: 0.7rem; }
+
+    /* ---------- Gallery strip ---------- */
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    @media (min-width: 700px) {
+      .strip-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    }
+    .strip-item {
+      display: block;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+    .strip-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .strip-item:hover img { transform: scale(1.05); }
+
+    /* ---------- Visit ---------- */
+    .visit { background: var(--cream-2); }
+    .visit-grid { display: grid; gap: 2rem; align-items: center; }
+    @media (min-width: 900px) {
+      .visit-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+    }
+    .visit-copy address { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .hours { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .visit-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.4rem 0 1rem; }
+    .text-link {
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      color: var(--green);
+      border-bottom: 1px solid rgba(31, 61, 43, 0.3);
+      padding-bottom: 2px;
+    }
+    .text-link:hover { color: var(--clay); border-color: var(--clay); text-decoration: none; }
+
+    .map-placeholder {
+      position: relative;
+      min-height: 340px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 30%, #e6eee2, #d3e0cf 60%, #c5d6c0);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(31, 61, 43, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 61, 43, 0.07) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    .map-inner { position: relative; z-index: 1; display: grid; gap: 0.55rem; justify-items: center; }
+    .map-pin { width: 42px; height: 42px; color: var(--clay); }
+    .map-inner strong { font-family: var(--serif); font-size: 1.18rem; color: var(--green); }
+    .map-inner span { font-size: 0.86rem; color: var(--muted); }
+
+    /* ---------- Page heads ---------- */
+    .page-head {
+      padding-top: clamp(2.5rem, 6vw, 4.5rem);
+      padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+      max-width: 820px;
+    }
+    .page-head .lead { margin-top: 0.6rem; }
+
+    /* ---------- Menu ---------- */
+    .menu-grid {
+      display: grid;
+      gap: 1.25rem;
+      padding-bottom: 1.5rem;
+    }
+    @media (min-width: 820px) {
+      .menu-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+    }
+    .menu-category {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.4rem 1.35rem 0.8rem;
+    }
+    .menu-cat-title {
+      font-size: 1.5rem;
+      margin: 0 0 0.4rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu-list { list-style: none; margin: 0; padding: 0; }
+    .menu-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.82rem 0;
+      border-bottom: 1px dashed rgba(31, 61, 43, 0.16);
+    }
+    .menu-list li:last-child { border-bottom: 0; }
+    .dish { display: block; font-weight: 700; font-size: 0.95rem; }
+    .dish-desc { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.12rem; line-height: 1.45; }
+    .price {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--clay);
+      white-space: nowrap;
+    }
+    .menu-note {
+      display: grid;
+      justify-items: center;
+      gap: 1rem;
+      text-align: center;
+      padding: 0.5rem 0 4rem;
+    }
+    .menu-note p { color: var(--muted); font-style: italic; margin: 0; }
+
+    .events-cta {
+      display: grid;
+      justify-items: center;
+      gap: 0.9rem;
+      text-align: center;
+      padding: 1rem 0 4rem;
+    }
+    .events-cta p { color: var(--muted); margin: 0; }
+
+    /* ---------- Gallery masonry ---------- */
+    .masonry {
+      columns: 1;
+      column-gap: 1rem;
+      padding-bottom: 3rem;
+    }
+    @media (min-width: 560px) { .masonry { columns: 2; } }
+    @media (min-width: 900px) { .masonry { columns: 3; column-gap: 1.25rem; } }
+    .gallery-item {
+      display: block;
+      width: 100%;
+      margin: 0 0 1rem;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--green-soft);
+      cursor: zoom-in;
+      break-inside: avoid;
+    }
+    .gallery-item img { width: 100%; height: auto; transition: transform 0.6s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(10, 20, 14, 0.93);
+    }
+    .lb-img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 8px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    }
+    .lb-caption {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 80vw;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lb-close { top: 1rem; right: 1rem; }
+    .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+    .lb-close:hover, .lb-prev:hover, .lb-next:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* ---------- Booking ---------- */
+    .book-grid {
+      display: grid;
+      gap: 1.5rem;
+      padding-bottom: 4rem;
+    }
+    @media (min-width: 960px) {
+      .book-grid { grid-template-columns: 1.4fr 0.6fr; gap: 3rem; align-items: start; }
+    }
+    .book-form-wrap {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(1.25rem, 3vw, 2.2rem);
+    }
+    .form-grid { display: grid; gap: 1.05rem; }
+    @media (min-width: 620px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .field-full { grid-column: 1 / -1; }
+    }
+    .field label {
+      display: block;
+      margin-bottom: 0.38rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.78rem 0.9rem;
+      border: 1px solid rgba(31, 61, 43, 0.25);
+      border-radius: 10px;
+      background: var(--cream);
+      color: var(--ink);
+      font: inherit;
+    }
+    .field textarea { resize: vertical; min-height: 92px; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--green-soft);
+      box-shadow: 0 0 0 3px rgba(47, 93, 66, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      align-items: flex-start;
+    }
+    .form-hint { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+    .booking-confirmation {
+      text-align: center;
+      scroll-margin-top: calc(var(--header-h) + 1rem);
+    }
+    .confirm-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--cream);
+      font-size: 1.8rem;
+    }
+    .confirm-summary {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.4rem 1rem;
+      max-width: 440px;
+      margin: 1.5rem auto;
+      padding: 1.1rem 1.25rem;
+      text-align: left;
+      background: var(--cream);
+      border-radius: 12px;
+    }
+    .confirm-summary dt {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .confirm-summary dd { margin: 0; font-weight: 600; font-size: 0.92rem; }
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .book-aside {
+      background: var(--cream-2);
+      border-radius: 18px;
+      padding: 1.75rem;
+    }
+    .book-aside h2 { font-size: 1.4rem; }
+    .book-aside p { color: var(--muted); font-size: 0.93rem; }
+    .book-aside .btn { width: 100%; margin-bottom: 0.75rem; }
+    .book-aside .small { font-size: 0.82rem; margin-top: 0.6rem; }
+
+    /* ---------- Contact ---------- */
+    .contact-grid {
+      display: grid;
+      gap: 1.5rem;
+      padding-bottom: 4rem;
+    }
+    @media (min-width: 860px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+    }
+    .contact-card p { color: var(--muted); }
+    .contact-list { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 1.05rem; }
+    .contact-list li { display: grid; gap: 0.12rem; }
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--clay);
+    }
+    .contact-value { font-size: 1rem; color: var(--ink); }
+    .contact-value a { color: var(--green); font-weight: 600; text-decoration: none; }
+    .contact-value a:hover { text-decoration: underline; }
+    .contact-card .map-placeholder { min-height: 260px; margin-top: 1.4rem; }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      background: var(--green-deep);
+      color: rgba(247, 243, 234, 0.82);
+      padding: clamp(3rem, 6vw, 4.5rem) 0 2rem;
+    }
+    .site-footer a { color: inherit; text-decoration: none; }
+    .footer-grid { display: grid; gap: 2rem; }
+    @media (min-width: 760px) {
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; }
+    }
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--cream);
+      margin: 0 0 0.6rem;
+    }
+    .footer-h {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #e0a37d;
+      margin: 0 0 0.9rem;
+    }
+    .footer-grid p, .footer-grid address {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .footer-grid a { display: block; margin-bottom: 0.45rem; font-size: 0.9rem; }
+    .footer-grid a:hover { color: var(--cream); text-decoration: underline; }
+    .footer-bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(247, 243, 234, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: rgba(247, 243, 234, 0.65);
+    }
+    @media (min-width: 700px) {
+      .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+    .footer-bottom p { margin: 0; }
+    .credit a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; display: inline; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#/home" aria-label="Garden Bistro — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 2.5C9.2 6.7 5.1 12.4 5.6 19.4c.3 4.6 3.6 8.4 8.1 9.6 7.3-.6 12.7-5.3 14.7-12.1-1.9-6.4-6-11.5-12.4-14.4Z" fill="currentColor" opacity=".9"/>
+          <path d="M16 30c.2-8.2 3.4-14.3 9.6-18.6" fill="none" stroke="#f7f3ea" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Garden Bistro</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <a href="#/home" data-nav="home">Home</a>
+        <a href="#/menu" data-nav="menu">Menu</a>
+        <a href="#/events" data-nav="events">Events</a>
+        <a href="#/gallery" data-nav="gallery">Gallery</a>
+        <a href="#/contact" data-nav="contact">Contact</a>
+        <a href="#/book" data-nav="book" class="nav-cta">Book a Table</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HOME ============ -->
+    <section class="page" data-page="home" id="page-home">
+
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&amp;fit=crop&amp;w=2000&amp;q=80" alt="Lush garden courtyard with shaded seating and warm evening light" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content container">
+          <p class="hero-eyebrow">Uttara, Dhaka · Garden lounge</p>
+          <h1 id="hero-title">Garden Bistro</h1>
+          <p class="hero-sub"><span lang="bn">একটু ধীরে</span> — seasonal food, movie nights, and quiet green hours under the trees.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/book">Book a Table</a>
+            <a class="btn btn-ghost" href="#/events">See Events</a>
+          </div>
+          <p class="hero-meta">Clay house · Pond · Shaded courtyard</p>
+        </div>
+      </section>
+
+      <!-- Welcome -->
+      <section class="section" id="welcome" aria-labelledby="welcome-title">
+        <div class="container split">
+          <div class="split-media reveal">
+            <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Clay house framed by garden trees and soft afternoon light" loading="lazy" decoding="async" width="1000" height="1250">
+          </div>
+          <div class="split-copy reveal delay-1">
+            <p class="eyebrow"><span lang="bn">আমাদের বাগান</span> · Welcome</p>
+            <h2 class="h2" id="welcome-title">A garden to slow down in</h2>
+            <p>Garden Bistro is a garden lounge in Uttara, built around a clay house, a pond, and a shaded courtyard. The gates opened to the public in mid-2025, and the idea has stayed simple — good seasonal food, a cold juice in the shade, and long evenings under the trees.</p>
+            <p>The garden was designed by landscape designer Nahid Kabir and architect M N Zahidul Islam. It is women-owned, and it keeps its own pace: slow mornings, golden afternoons, and evenings that stretch a little longer than planned.</p>
+            <ul class="fact-list">
+              <li>Clay house, pond, and shaded courtyard</li>
+              <li>Designed by Nahid Kabir and M N Zahidul Islam</li>
+              <li>Opened to the public in mid-2025</li>
+              <li>Women-owned</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Highlights -->
+      <section class="section highlights-section" aria-labelledby="highlights-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span lang="bn">এক নজরে</span> · Highlights</p>
+            <h2 class="h2" id="highlights-title">What the garden offers</h2>
+          </div>
+          <div class="highlights">
+            <article class="highlight reveal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 4C11 5 5 10 4 19c9 1 14-5 16-15Z"/>
+                <path d="M4 19c3-6 8-10 13-12"/>
+              </svg>
+              <h3>Seasonal Kitchen</h3>
+              <p>A short menu that changes with the market and the garden.</p>
+            </article>
+            <article class="highlight reveal delay-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 3h10l-1.5 9.5a3.5 3.5 0 0 1-7 0L7 3Z"/>
+                <path d="M12 16v5"/>
+                <path d="M8 21h8"/>
+              </svg>
+              <h3>Juice Bar</h3>
+              <p>Fresh juices and coolers, pressed to order.</p>
+            </article>
+            <article class="highlight reveal delay-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>
+              </svg>
+              <h3>Movie Nights</h3>
+              <p>Films on the courtyard screen, under string lights.</p>
+            </article>
+            <article class="highlight reveal delay-3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
+                <path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/>
+              </svg>
+              <h3>Workshops</h3>
+              <p>Pottery and small hands-on sessions in the garden.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured events -->
+      <section class="section" aria-labelledby="featured-events-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span lang="bn">ইভেন্ট</span> · What's on</p>
+            <h2 class="h2" id="featured-events-title">Evenings worth staying for</h2>
+            <p class="lead">Movie nights, workshops, and stand-up comedy — now in one calendar.</p>
+          </div>
+
+          <!-- PLACEHOLDER: Event dates and times are demo placeholders generated
+               relative to the visitor's date. Replace with real scheduled dates. -->
+          <div class="event-grid">
+            <article class="event-card reveal">
+              <div class="event-media">
+                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Film projector light in a dark cinema setting" loading="lazy" decoding="async">
+                <span class="date-badge" data-weekend="fri"></span>
+              </div>
+              <div class="event-body">
+                <p class="event-kicker">Movie Night</p>
+                <h3 class="event-title">Movie Night under the Trees</h3>
+                <p class="event-time">Fridays · 7:00 PM</p>
+                <p class="event-desc">A film on the courtyard screen, string lights overhead, and a plate of something warm. Bring a light layer for after dark.</p>
+                <a class="btn btn-primary btn-small" href="#/book?event=Movie%20Night%20under%20the%20Trees&amp;occasion=movie">Reserve a spot</a>
+              </div>
+            </article>
+
+            <article class="event-card reveal delay-1">
+              <div class="event-media">
+                <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Hands shaping clay on a pottery wheel" loading="lazy" decoding="async">
+                <span class="date-badge" data-weekend="sat"></span>
+              </div>
+              <div class="event-body">
+                <p class="event-kicker">Workshop</p>
+                <h3 class="event-title">Weekend Pottery Workshop</h3>
+                <p class="event-time">Saturdays · 10:30 AM</p>
+                <p class="event-desc">A slow, hands-on pottery session in the garden. Small groups, plenty of guidance, clay under your nails.</p>
+                <a class="btn btn-primary btn-small" href="#/book?event=Weekend%20Pottery%20Workshop&amp;occasion=workshop">Reserve a spot</a>
+              </div>
+            </article>
+
+            <article class="event-card reveal delay-2">
+              <div class="event-media">
+                <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Microphone on a stand under warm stage light" loading="lazy" decoding="async">
+                <span class="date-badge" data-weekend="sat"></span>
+              </div>
+              <div class="event-body">
+                <p class="event-kicker">Stand-up</p>
+                <h3 class="event-title">Stand-up Comedy Evening</h3>
+                <p class="event-time">Saturdays · 7:30 PM</p>
+                <p class="event-desc">A stand-up set in the courtyard, with the garden lit for the evening. Seats are limited.</p>
+                <a class="btn btn-primary btn-small" href="#/book?event=Stand-up%20Comedy%20Evening&amp;occasion=comedy">Reserve a spot</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="center reveal" style="margin-top: 2rem;">
+            <a class="btn btn-outline" href="#/events">See the full calendar</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery strip -->
+      <section class="section" aria-labelledby="gallery-strip-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span lang="bn">গ্যালারি</span> · Gallery</p>
+            <h2 class="h2" id="gallery-strip-title">A look around the garden</h2>
+          </div>
+          <div class="strip-grid">
+            <a class="strip-item reveal" href="#/gallery" aria-label="Open the gallery">
+              <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Garden path lined with green plants" loading="lazy" decoding="async">
+            </a>
+            <a class="strip-item reveal delay-1" href="#/gallery" aria-label="Open the gallery">
+              <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Lush green plants inside a garden structure" loading="lazy" decoding="async">
+            </a>
+            <a class="strip-item reveal delay-2" href="#/gallery" aria-label="Open the gallery">
+              <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Green garden leaves in soft daylight" loading="lazy" decoding="async">
+            </a>
+            <a class="strip-item reveal delay-3" href="#/gallery" aria-label="Open the gallery">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Shaded courtyard seating with warm lighting" loading="lazy" decoding="async">
+            </a>
+            <a class="strip-item reveal" href="#/gallery" aria-label="Open the gallery">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="A seasonal plate from the kitchen" loading="lazy" decoding="async">
+            </a>
+            <a class="strip-item reveal delay-1" href="#/gallery" aria-label="Open the gallery">
+              <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Still water and evening light on the pond" loading="lazy" decoding="async">
+            </a>
+            <a class="strip-item reveal delay-2" href="#/gallery" aria-label="Open the gallery">
+              <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Sunlight filtering through green leaves" loading="lazy" decoding="async">
+            </a>
+            <a class="strip-item reveal delay-3" href="#/gallery" aria-label="Open the gallery">
+              <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Dessert served with cream" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit us -->
+      <section class="section visit" aria-labelledby="visit-title">
+        <div class="container visit-grid">
+          <div class="visit-copy reveal">
+            <p class="eyebrow"><span lang="bn">যোগাযোগ</span> · Visit us</p>
+            <h2 class="h2" id="visit-title">Find us in Uttara</h2>
+            <address>
+              Sector 14, Road 23, Plot 3<br>
+              Uttara, Dhaka 1230, Bangladesh
+            </address>
+            <!-- PLACEHOLDER: Opening hours are not verified. Replace with confirmed hours. -->
+            <p class="hours">Open daily, 11:00 AM – 10:00 PM</p>
+            <div class="visit-actions">
+              <a class="btn btn-primary" href="https://wa.me/8801977115133" target="_blank" rel="noopener">WhatsApp us</a>
+              <a class="btn btn-outline" href="tel:+8801977115133">Call +880 1977-115133</a>
+            </div>
+            <a class="text-link" href="https://www.instagram.com/gardenbistro.uttara" target="_blank" rel="noopener">@gardenbistro.uttara on Instagram</a>
+          </div>
+
+          <!-- PLACEHOLDER: Map area. Replace with a Google Maps embed before launch. -->
+          <div class="map-placeholder reveal delay-1" role="img" aria-label="Map placeholder showing the Garden Bistro location in Uttara, Dhaka">
+            <div class="map-inner">
+              <svg class="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11Z"/>
+                <circle cx="12" cy="10" r="2.6"/>
+              </svg>
+              <strong>Sector 14, Road 23, Plot 3</strong>
+              <span>Uttara, Dhaka 1230</span>
+              <a class="btn btn-outline btn-small" href="https://www.google.com/maps/search/?api=1&amp;query=Garden%20Bistro%2C%20Sector%2014%2C%20Road%2023%2C%20Plot%203%2C%20Uttara%2C%20Dhaka%201230" target="_blank" rel="noopener">Open in Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="page" data-page="menu" id="page-menu" hidden>
+      <div class="container page-head">
+        <p class="eyebrow"><span lang="bn">মেনু</span> · The Menu</p>
+        <h1 class="h1">Seasonal, from the garden and the market</h1>
+        <p class="lead">A short menu that changes with what's good that week. Prices in Bangladeshi Taka (৳).</p>
+      </div>
+
+      <!-- PLACEHOLDER: Menu items, descriptions, and prices below are demo placeholders.
+           Replace with the real seasonal menu before launch. -->
+      <div class="container menu-grid">
+        <section class="menu-category reveal" aria-labelledby="menu-mains">
+          <h2 class="menu-cat-title" id="menu-mains">Seasonal Mains</h2>
+          <ul class="menu-list">
+            <li>
+              <div><span class="dish">Charred Chicken &amp; Herb Rice</span><span class="dish-desc">Grilled chicken, garden herbs, buttered rice.</span></div>
+              <span class="price">৳620</span>
+            </li>
+            <li>
+              <div><span class="dish">Slow-Cooked Beef Bhuna with Porota</span><span class="dish-desc">Deep, slow-cooked beef with flaky porota.</span></div>
+              <span class="price">৳780</span>
+            </li>
+            <li>
+              <div><span class="dish">Mustard Fish with Steamed Rice</span><span class="dish-desc">River fish in a warm mustard gravy.</span></div>
+              <span class="price">৳690</span>
+            </li>
+            <li>
+              <div><span class="dish">Garden Paneer Curry</span><span class="dish-desc">Paneer simmered with seasonal vegetables.</span></div>
+              <span class="price">৳520</span>
+            </li>
+            <li>
+              <div><span class="dish">Smoked Duck with Tamarind Glaze</span><span class="dish-desc">Smoked duck, tamarind, and a crisp side.</span></div>
+              <span class="price">৳950</span>
+            </li>
+            <li>
+              <div><span class="dish">Roasted Pumpkin &amp; Chickpea Bowl</span><span class="dish-desc">Roasted pumpkin, chickpeas, herby yogurt.</span></div>
+              <span class="price">৳480</span>
+            </li>
+            <li>
+              <div><span class="dish">Clay-Pot Mutton Curry</span><span class="dish-desc">Mutton cooked slowly in a clay pot.</span></div>
+              <span class="price">৳890</span>
+            </li>
+            <li>
+              <div><span class="dish">Grilled River Fish with Lemon Butter</span><span class="dish-desc">Whole grilled fish, lemon butter, greens.</span></div>
+              <span class="price">৳820</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="menu-category reveal delay-1" aria-labelledby="menu-light">
+          <h2 class="menu-cat-title" id="menu-light">Light &amp; Fresh</h2>
+          <ul class="menu-list">
+            <li>
+              <div><span class="dish">Garden Greens with Citrus Dressing</span><span class="dish-desc">Leaves, herbs, and a bright citrus dressing.</span></div>
+              <span class="price">৳380</span>
+            </li>
+            <li>
+              <div><span class="dish">Smoked Chicken Caesar</span><span class="dish-desc">Smoked chicken, crisp lettuce, light Caesar.</span></div>
+              <span class="price">৳450</span>
+            </li>
+            <li>
+              <div><span class="dish">Tomato &amp; Burrata Salad</span><span class="dish-desc">Ripe tomatoes, soft burrata, basil oil.</span></div>
+              <span class="price">৳520</span>
+            </li>
+            <li>
+              <div><span class="dish">Spiced Chickpea Chaat</span><span class="dish-desc">Chickpeas, tamarind, mint, and crunch.</span></div>
+              <span class="price">৳280</span>
+            </li>
+            <li>
+              <div><span class="dish">Herb Falafel Plate</span><span class="dish-desc">Herb falafel with yogurt and pickles.</span></div>
+              <span class="price">৳360</span>
+            </li>
+            <li>
+              <div><span class="dish">Pond-side Picnic Platter (for two)</span><span class="dish-desc">A shared plate of small bites for two.</span></div>
+              <span class="price">৳850</span>
+            </li>
+            <li>
+              <div><span class="dish">Cucumber &amp; Mint Raita Bowl</span><span class="dish-desc">Cool yogurt, cucumber, and mint.</span></div>
+              <span class="price">৳220</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="menu-category reveal" aria-labelledby="menu-juice">
+          <h2 class="menu-cat-title" id="menu-juice">Juice Bar</h2>
+          <ul class="menu-list">
+            <li>
+              <div><span class="dish">Fresh Lime &amp; Mint Cooler</span><span class="dish-desc">Lime, mint, and soda over ice.</span></div>
+              <span class="price">৳180</span>
+            </li>
+            <li>
+              <div><span class="dish">Watermelon &amp; Basil Juice</span><span class="dish-desc">Cold-pressed watermelon with basil.</span></div>
+              <span class="price">৳220</span>
+            </li>
+            <li>
+              <div><span class="dish">Mango Lassi</span><span class="dish-desc">Thick yogurt, ripe mango, a little cardamom.</span></div>
+              <span class="price">৳240</span>
+            </li>
+            <li>
+              <div><span class="dish">Green Garden Detox</span><span class="dish-desc">Spinach, apple, ginger, and lime.</span></div>
+              <span class="price">৳260</span>
+            </li>
+            <li>
+              <div><span class="dish">Passion Fruit Iced Tea</span><span class="dish-desc">Cold tea with passion fruit and mint.</span></div>
+              <span class="price">৳230</span>
+            </li>
+            <li>
+              <div><span class="dish">Orange &amp; Carrot Sunrise</span><span class="dish-desc">Orange, carrot, and a touch of ginger.</span></div>
+              <span class="price">৳240</span>
+            </li>
+            <li>
+              <div><span class="dish">Coconut Water with Lime</span><span class="dish-desc">Fresh coconut water, lime, and ice.</span></div>
+              <span class="price">৳200</span>
+            </li>
+            <li>
+              <div><span class="dish">Seasonal Fruit Smoothie</span><span class="dish-desc">Whatever fruit is best that week.</span></div>
+              <span class="price">৳320</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="menu-category reveal delay-1" aria-labelledby="menu-desserts">
+          <h2 class="menu-cat-title" id="menu-desserts">Desserts &amp; Tea</h2>
+          <ul class="menu-list">
+            <li>
+              <div><span class="dish">Clay-Pot Rice Pudding (Firni)</span><span class="dish-desc">Slow-set rice pudding, served cold.</span></div>
+              <span class="price">৳220</span>
+            </li>
+            <li>
+              <div><span class="dish">Warm Chocolate Cake with Cream</span><span class="dish-desc">Soft centre, cold cream.</span></div>
+              <span class="price">৳320</span>
+            </li>
+            <li>
+              <div><span class="dish">Mango Cheesecake</span><span class="dish-desc">Light cheesecake with seasonal mango.</span></div>
+              <span class="price">৳350</span>
+            </li>
+            <li>
+              <div><span class="dish">Rose &amp; Pistachio Kulfi</span><span class="dish-desc">Slow-frozen kulfi with rose and pistachio.</span></div>
+              <span class="price">৳250</span>
+            </li>
+            <li>
+              <div><span class="dish">Cardamom Tea</span><span class="dish-desc">Black tea with green cardamom.</span></div>
+              <span class="price">৳150</span>
+            </li>
+            <li>
+              <div><span class="dish">Masala Chai</span><span class="dish-desc">Spiced milk tea, brewed to order.</span></div>
+              <span class="price">৳160</span>
+            </li>
+            <li>
+              <div><span class="dish">Cold Brew</span><span class="dish-desc">Slow-steeped coffee over ice.</span></div>
+              <span class="price">৳260</span>
+            </li>
+            <li>
+              <div><span class="dish">Herbal Garden Infusion</span><span class="dish-desc">Mint, lemongrass, and garden herbs.</span></div>
+              <span class="price">৳180</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="container menu-note reveal">
+        <p>Seasonal menu — items change with the market.</p>
+        <a class="btn btn-primary" href="#/book">Book a Table</a>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section class="page" data-page="events" id="page-events" hidden>
+      <div class="container page-head">
+        <p class="eyebrow"><span lang="bn">ইভেন্ট</span> · Calendar</p>
+        <h1 class="h1">What's on in the garden</h1>
+        <p class="lead">Movie nights, workshops, and comedy evenings — book in one place, no scattered forms.</p>
+      </div>
+
+      <div class="container event-grid event-grid-full">
+        <article class="event-card reveal">
+          <div class="event-media">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Film projector light in a dark cinema setting" loading="lazy" decoding="async">
+            <span class="date-badge" data-weekend="fri"></span>
+          </div>
+          <div class="event-body">
+            <p class="event-kicker">Movie Night</p>
+            <h3 class="event-title">Movie Night under the Trees</h3>
+            <p class="event-time">Fridays · 7:00 PM</p>
+            <p class="event-desc">A film on the courtyard screen, string lights overhead, and a plate of something warm. Bring a light layer for after dark.</p>
+            <a class="btn btn-primary btn-small" href="#/book?event=Movie%20Night%20under%20the%20Trees&amp;occasion=movie">Reserve a spot</a>
+          </div>
+        </article>
+
+        <article class="event-card reveal delay-1">
+          <div class="event-media">
+            <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Hands shaping clay on a pottery wheel" loading="lazy" decoding="async">
+            <span class="date-badge" data-weekend="sat"></span>
+          </div>
+          <div class="event-body">
+            <p class="event-kicker">Workshop</p>
+            <h3 class="event-title">Weekend Pottery Workshop</h3>
+            <p class="event-time">Saturdays · 10:30 AM</p>
+            <p class="event-desc">A slow, hands-on pottery session in the garden. Small groups, plenty of guidance, clay under your nails.</p>
+            <a class="btn btn-primary btn-small" href="#/book?event=Weekend%20Pottery%20Workshop&amp;occasion=workshop">Reserve a spot</a>
+          </div>
+        </article>
+
+        <article class="event-card reveal delay-2">
+          <div class="event-media">
+            <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Microphone on a stand under warm stage light" loading="lazy" decoding="async">
+            <span class="date-badge" data-weekend="sat"></span>
+          </div>
+          <div class="event-body">
+            <p class="event-kicker">Stand-up</p>
+            <h3 class="event-title">Stand-up Comedy Evening</h3>
+            <p class="event-time">Saturdays · 7:30 PM</p>
+            <p class="event-desc">A stand-up set in the courtyard, with the garden lit for the evening. Seats are limited.</p>
+            <a class="btn btn-primary btn-small" href="#/book?event=Stand-up%20Comedy%20Evening&amp;occasion=comedy">Reserve a spot</a>
+          </div>
+        </article>
+
+        <article class="event-card reveal delay-3">
+          <div class="event-media">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Long dining table set for a small gathering" loading="lazy" decoding="async">
+            <span class="date-badge date-badge--text">Any day</span>
+          </div>
+          <div class="event-body">
+            <p class="event-kicker">Private Events</p>
+            <h3 class="event-title">Birthdays &amp; small gatherings</h3>
+            <p class="event-time">By request</p>
+            <p class="event-desc">Birthdays, small gatherings, and quiet celebrations in the clay house or courtyard. Tell us what you have in mind.</p>
+            <a class="btn btn-primary btn-small" href="#/book?event=Private%20event%20enquiry&amp;occasion=private">Ask about private events</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="container events-cta reveal">
+        <p>Planning something small and green?</p>
+        <a class="btn btn-outline" href="#/book?event=Private%20event%20enquiry&amp;occasion=private">Start a private event enquiry</a>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="page" data-page="gallery" id="page-gallery" hidden>
+      <div class="container page-head">
+        <p class="eyebrow"><span lang="bn">গ্যালারি</span> · Gallery</p>
+        <h1 class="h1">The garden, in pictures</h1>
+        <p class="lead">Clay house, pond light, shaded corners, and evenings under the string lights. Tap any photo to view it larger.</p>
+      </div>
+
+      <div class="container">
+        <div class="masonry">
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="A shaded path through the garden" aria-label="View larger: A shaded path through the garden">
+            <img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&amp;fit=crop&amp;w=800&amp;h=1000&amp;q=80" alt="A shaded path through the garden" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="The clay house among the trees" aria-label="View larger: The clay house among the trees">
+            <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80" alt="The clay house among the trees" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="Still water and evening light on the pond" aria-label="View larger: Still water and evening light on the pond">
+            <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&amp;fit=crop&amp;w=800&amp;h=1000&amp;q=80" alt="Still water and evening light on the pond" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="Green leaves and garden structure" aria-label="View larger: Green leaves and garden structure">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&amp;fit=crop&amp;w=800&amp;h=700&amp;q=80" alt="Green leaves and garden structure" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="Shaded courtyard seating" aria-label="View larger: Shaded courtyard seating">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80" alt="Shaded courtyard seating" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="Garden path lined with plants" aria-label="View larger: Garden path lined with plants">
+            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&amp;fit=crop&amp;w=800&amp;h=900&amp;q=80" alt="Garden path lined with plants" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="A seasonal plate from the kitchen" aria-label="View larger: A seasonal plate from the kitchen">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80" alt="A seasonal plate from the kitchen" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="A cold drink from the juice bar" aria-label="View larger: A cold drink from the juice bar">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=800&amp;h=1000&amp;q=80" alt="A cold drink from the juice bar" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="Sunlight through the leaves" aria-label="View larger: Sunlight through the leaves">
+            <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&amp;fit=crop&amp;w=800&amp;h=700&amp;q=80" alt="Sunlight through the leaves" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="Dessert with cream" aria-label="View larger: Dessert with cream">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80" alt="Dessert with cream" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="Movie night in the courtyard" aria-label="View larger: Movie night in the courtyard">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&amp;fit=crop&amp;w=800&amp;h=900&amp;q=80" alt="Movie night in the courtyard" loading="lazy" decoding="async">
+          </button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" data-caption="Hands at work in a pottery workshop" aria-label="View larger: Hands at work in a pottery workshop">
+            <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80" alt="Hands at work in a pottery workshop" loading="lazy" decoding="async">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOK ============ -->
+    <section class="page" data-page="book" id="page-book" hidden>
+      <div class="container page-head">
+        <p class="eyebrow"><span lang="bn">বুকিং</span> · Reserve</p>
+        <h1 class="h1">Book a table or an evening</h1>
+        <p class="lead">Tell us when you're coming and we'll confirm on WhatsApp.</p>
+      </div>
+
+      <div class="container book-grid">
+        <div class="book-form-wrap reveal">
+          <form id="booking-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name <span aria-hidden="true">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" required minlength="2">
+              </div>
+              <div class="field">
+                <label for="phone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+\-\s()]{7,}" title="Enter a phone number with at least 7 digits." placeholder="+880 1XXX-XXXXXX">
+              </div>
+              <div class="field">
+                <label for="date">Date <span aria-hidden="true">*</span></label>
+                <input id="date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="time">Time <span aria-hidden="true">*</span></label>
+                <select id="time" name="time" required></select>
+              </div>
+              <div class="field">
+                <label for="guests">Guests</label>
+                <select id="guests" name="guests">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="10+">10+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="occasion">Occasion</label>
+                <select id="occasion" name="occasion">
+                  <option value="table">Table reservation</option>
+                  <option value="movie">Movie night</option>
+                  <option value="workshop">Workshop</option>
+                  <option value="comedy">Stand-up comedy evening</option>
+                  <option value="private">Private event</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="event">Event or note</label>
+                <textarea id="event" name="event" rows="3" placeholder="Anything we should know? Event name, birthday, dietary notes..."></textarea>
+              </div>
+              <div class="field-full form-actions">
+                <button class="btn btn-primary" type="submit">Request booking</button>
+                <p class="form-hint">We confirm every booking on WhatsApp. No payment needed now.</p>
+              </div>
+            </div>
+          </form>
+
+          <div class="booking-confirmation" id="booking-confirmation" hidden aria-live="polite">
+            <div class="confirm-icon" aria-hidden="true">✓</div>
+            <h2 class="h3">Your request is ready</h2>
+            <p id="confirm-lead"></p>
+            <dl class="confirm-summary" id="confirm-summary"></dl>
+            <div class="confirm-actions">
+              <a class="btn btn-primary" id="wa-link" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+              <a class="btn btn-outline" href="tel:+8801977115133">Call instead</a>
+            </div>
+            <button class="btn-text" id="book-another" type="button">Make another booking</button>
+          </div>
+        </div>
+
+        <aside class="book-aside reveal delay-1">
+          <h2 class="h3">Prefer to talk?</h2>
+          <p>Message us on WhatsApp or call — we're happy to help with tables, movie nights, workshops, and private events.</p>
+          <a class="btn btn-primary" href="https://wa.me/8801977115133" target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn btn-outline" href="tel:+8801977115133">Call +880 1977-115133</a>
+          <p class="small">For private events, add a few words about the occasion in the note. We reply during opening hours.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="page" data-page="contact" id="page-contact" hidden>
+      <div class="container page-head">
+        <p class="eyebrow"><span lang="bn">যোগাযোগ</span> · Contact &amp; Visit</p>
+        <h1 class="h1">Come find the garden</h1>
+        <p class="lead">We're in Uttara Sector 14, Road 23. Here's everything you need to find us.</p>
+      </div>
+
+      <div class="container contact-grid">
+        <div class="contact-card reveal">
+          <h2 class="h3">Garden Bistro</h2>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Address</span>
+              <span class="contact-value">Sector 14, Road 23, Plot 3, Uttara, Dhaka 1230, Bangladesh</span>
+            </li>
+            <li>
+              <!-- PLACEHOLDER: Opening hours are not verified. Replace with confirmed hours. -->
+              <span class="contact-label">Hours</span>
+              <span class="contact-value">Open daily, 11:00 AM – 10:00 PM</span>
+            </li>
+            <li>
+              <span class="contact-label">Phone / WhatsApp</span>
+              <span class="contact-value"><a href="tel:+8801977115133">+880 1977-115133</a></span>
+            </li>
+            <li>
+              <!-- PLACEHOLDER: No public email is listed. Replace hello@gardenbistro.example with the real address. -->
+              <span class="contact-label">Email</span>
+              <span class="contact-value"><a href="mailto:hello@gardenbistro.example">hello@gardenbistro.example</a></span>
+            </li>
+            <li>
+              <span class="contact-label">Instagram</span>
+              <span class="contact-value"><a href="https://www.instagram.com/gardenbistro.uttara" target="_blank" rel="noopener">@gardenbistro.uttara</a></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-card reveal delay-1">
+          <h2 class="h3">How to find us</h2>
+          <p>We're at Plot 3, Road 23, Sector 14, Uttara. The garden entrance is on Road 23 — look for the clay house and the pond just inside.</p>
+
+          <!-- PLACEHOLDER: Map area. Replace with a Google Maps embed before launch. -->
+          <div class="map-placeholder" role="img" aria-label="Map placeholder showing the Garden Bistro location in Uttara, Dhaka">
+            <div class="map-inner">
+              <svg class="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11Z"/>
+                <circle cx="12" cy="10" r="2.6"/>
+              </svg>
+              <strong>Sector 14, Road 23, Plot 3</strong>
+              <span>Uttara, Dhaka 1230</span>
+              <a class="btn btn-outline btn-small" href="https://www.google.com/maps/search/?api=1&amp;query=Garden%20Bistro%2C%20Sector%2014%2C%20Road%2023%2C%20Plot%203%2C%20Uttara%2C%20Dhaka%201230" target="_blank" rel="noopener">Open in Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Garden Bistro</p>
+        <p>A slow, green garden retreat in Uttara — seasonal food, movie nights, and workshops under the trees.</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Visit</h2>
+        <address>
+          Sector 14, Road 23, Plot 3<br>
+          Uttara, Dhaka 1230<br>
+          Bangladesh
+        </address>
+      </div>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <a href="tel:+8801977115133">+880 1977-115133</a>
+        <a href="https://wa.me/8801977115133" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/gardenbistro.uttara" target="_blank" rel="noopener">@gardenbistro.uttara</a>
+      </div>
+      <div>
+        <h2 class="footer-h">Hours</h2>
+        <!-- PLACEHOLDER: Opening hours are not verified. Replace with confirmed hours. -->
+        <p>Open daily, 11:00 AM – 10:00 PM</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Garden Bistro. Sample website concept.</p>
+      <p class="credit">Sample website concept by <a href="https://colob.labibhossan45.workers.dev/" target="_blank" rel="noopener">Labib Hossan — Professional Web Designer</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lb-close" type="button" aria-label="Close photo viewer">&times;</button>
+    <button class="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <img class="lb-img" alt="">
+    <button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>
+    <p class="lb-caption"></p>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var $ = function (sel, root) { return (root || document).querySelector(sel); };
+      var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Header + mobile navigation ---------- */
+      var header = $('#site-header');
+      var navToggle = $('#nav-toggle');
+      var primaryNav = $('#primary-nav');
+
+      function closeNav() {
+        header.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Open menu');
+        document.body.classList.remove('no-scroll');
+      }
+      function openNav() {
+        header.classList.add('nav-open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        navToggle.setAttribute('aria-label', 'Close menu');
+        document.body.classList.add('no-scroll');
+      }
+      navToggle.addEventListener('click', function () {
+        if (header.classList.contains('nav-open')) closeNav();
+        else openNav();
+      });
+      primaryNav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) closeNav();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && header.classList.contains('nav-open')) closeNav();
+      });
+
+      /* ---------- Routing (single build, multi-page feel) ---------- */
+      var PAGES = ['home', 'menu', 'events', 'gallery', 'book', 'contact'];
+      var pageEls = $$('.page');
+      var navLinks = $$('[data-nav]');
+      var TITLES = {
+        home: 'Garden Bistro — Garden Restaurant & Events in Uttara, Dhaka',
+        menu: 'Menu — Garden Bistro, Uttara',
+        events: 'Events — Garden Bistro, Uttara',
+        gallery: 'Gallery — Garden Bistro, Uttara',
+        book: 'Book a Table — Garden Bistro, Uttara',
+        contact: 'Contact & Visit — Garden Bistro, Uttara'
+      };
+      var currentPage = 'home';
+
+      function updateHeader() {
+        var solid = currentPage !== 'home' || window.scrollY > 40;
+        header.classList.toggle('is-solid', solid);
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+
+      function getRoute() {
+        if (!location.hash || location.hash.indexOf('#/') !== 0) return null;
+        var raw = location.hash.slice(2);
+        var parts = raw.split('?');
+        var path = (parts[0] || 'home').toLowerCase();
+        var page = PAGES.indexOf(path) !== -1 ? path : 'home';
+        return { page: page, params: new URLSearchParams(parts[1] || '') };
+      }
+
+      function showPage(page, params) {
+        currentPage = page;
+
+        pageEls.forEach(function (el) {
+          el.hidden = el.dataset.page !== page;
+        });
+        navLinks.forEach(function (a) {
+          var active = a.dataset.nav === page;
+          a.classList.toggle('is-active', active);
+          if (active) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+
+        document.title = TITLES[page] || TITLES.home;
+        closeNav();
+        updateHeader();
+        if (lightbox && !lightbox.hidden) closeLightbox();
+
+        // Jump to top instantly when changing page.
+        var docEl = document.documentElement;
+        var prevBehavior = docEl.style.scrollBehavior;
+        docEl.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        docEl.style.scrollBehavior = prevBehavior || '';
+
+        if (page === 'book') {
+          resetBookingForm();
+          var ev = params.get('event');
+          var occ = params.get('occasion');
+          if (ev) form.elements.event.value = ev;
+          if (occ) {
+            var has = Array.prototype.some.call(form.elements.occasion.options, function (o) {
+              return o.value === occ;
+            });
+            if (has) form.elements.occasion.value = occ;
+          }
+          if (ev || occ) {
+            window.setTimeout(function () {
+              if (form.elements.name) form.elements.name.focus({ preventScroll: true });
+            }, 90);
+          }
+        }
+
+        if (revealIO) {
+          $$('.page[data-page="' + page + '"] .reveal:not(.in)').forEach(function (el) {
+            revealIO.observe(el);
+          });
+        }
+      }
+
+      function route() {
+        var r = getRoute();
+        if (r) showPage(r.page, r.params);
+      }
+      window.addEventListener('hashchange', route);
+
+      /* ---------- Gallery + lightbox ---------- */
+      var galleryItems = $$('.gallery-item');
+      var lightbox = $('#lightbox');
+      var lbImg = lightbox ? $('.lb-img', lightbox) : null;
+      var lbCaption = lightbox ? $('.lb-caption', lightbox) : null;
+      var lbClose = lightbox ? $('.lb-close', lightbox) : null;
+      var lbPrev = lightbox ? $('.lb-prev', lightbox) : null;
+      var lbNext = lightbox ? $('.lb-next', lightbox) : null;
+      var lbIndex = 0;
+      var lbLastFocus = null;
+
+      function showLightbox(i) {
+        if (!galleryItems.length || !lbImg) return;
+        lbIndex = (i + galleryItems.length) % galleryItems.length;
+        var item = galleryItems[lbIndex];
+        var img = item.querySelector('img');
+        lbImg.src = item.dataset.full || (img ? img.src : '');
+        lbImg.alt = img ? img.alt : '';
+        if (lbCaption) lbCaption.textContent = item.dataset.caption || (img ? img.alt : '');
+      }
+      function openLightbox(i) {
+        if (!lightbox) return;
+        lbLastFocus = document.activeElement;
+        showLightbox(i);
+        lightbox.hidden = false;
+        document.body.classList.add('no-scroll');
+        if (lbClose) lbClose.focus();
+      }
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.hidden = true;
+        document.body.classList.remove('no-scroll');
+        if (lbLastFocus && typeof lbLastFocus.focus === 'function') lbLastFocus.focus();
+        lbLastFocus = null;
+      }
+
+      if (lightbox) {
+        galleryItems.forEach(function (item, i) {
+          item.addEventListener('click', function () { openLightbox(i); });
+        });
+        lbClose.addEventListener('click', closeLightbox);
+        lbPrev.addEventListener('click', function () { showLightbox(lbIndex - 1); });
+        lbNext.addEventListener('click', function () { showLightbox(lbIndex + 1); });
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (lightbox.hidden) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeLightbox();
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            showLightbox(lbIndex + 1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            showLightbox(lbIndex - 1);
+          } else if (e.key === 'Tab') {
+            var focusables = [lbClose, lbPrev, lbNext];
+            var idx = focusables.indexOf(document.activeElement);
+            e.preventDefault();
+            var next = e.shiftKey
+              ? (idx <= 0 ? focusables.length - 1 : idx - 1)
+              : (idx === -1 || idx === focusables.length - 1 ? 0 : idx + 1);
+            focusables[next].focus();
+          }
+        });
+      }
+
+      /* ---------- Booking form ---------- */
+      var form = $('#booking-form');
+      var confirmBox = $('#booking-confirmation');
+      var timeSelect = form.elements.time;
+      var dateInput = form.elements.date;
+
+      function formatTime(h, m) {
+        var period = h >= 12 ? 'PM' : 'AM';
+        var hr = h % 12 === 0 ? 12 : h % 12;
+        return hr + ':' + (m < 10 ? '0' + m : m) + ' ' + period;
+      }
+
+      (function buildTimes() {
+        for (var h = 11; h <= 21; h++) {
+          [0, 30].forEach(function (m) {
+            var label = formatTime(h, m);
+            var opt = document.createElement('option');
+            opt.value = label;
+            opt.textContent = label;
+            if (h === 19 && m === 0) {
+              opt.selected = true;
+              opt.defaultSelected = true;
+            }
+            timeSelect.appendChild(opt);
+          });
+        }
+      })();
+
+      function setDateMin() {
+        var d = new Date();
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        dateInput.min = d.getFullYear() + '-' + mm + '-' + dd;
+      }
+
+      function resetBookingForm() {
+        form.reset();
+        timeSelect.value = '7:00 PM';
+        form.hidden = false;
+        confirmBox.hidden = true;
+        setDateMin();
+      }
+
+      var OCCASION_LABELS = {
+        table: 'Table reservation',
+        movie: 'Movie night',
+        workshop: 'Workshop',
+        comedy: 'Stand-up comedy evening',
+        private: 'Private event'
+      };
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        var fd = new FormData(form);
+        var data = {
+          name: String(fd.get('name') || '').trim(),
+          phone: String(fd.get('phone') || '').trim(),
+          date: String(fd.get('date') || ''),
+          time: String(fd.get('time') || ''),
+          guests: String(fd.get('guests') || ''),
+          occasion: String(fd.get('occasion') || 'table'),
+          event: String(fd.get('event') || '').trim()
+        };
+
+        var dateObj = new Date(data.date + 'T00:00:00');
+        var dateStr = isNaN(dateObj.getTime())
+          ? data.date
+          : dateObj.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+        var occasionLabel = OCCASION_LABELS[data.occasion] || 'Table reservation';
+
+        var lines = [
+          'Hello Garden Bistro! I would like to make a booking.',
+          '',
+          'Name: ' + data.name,
+          'Phone: ' + data.phone,
+          'Date: ' + dateStr,
+          'Time: ' + data.time,
+          'Guests: ' + data.guests,
+          'Occasion: ' + occasionLabel
+        ];
+        if (data.event) lines.push('Event / note: ' + data.event);
+        lines.push('', 'Sent from the Garden Bistro website.');
+
+        var waUrl = 'https://wa.me/8801977115133?text=' + encodeURIComponent(lines.join('\n'));
+
+        var summary = $('#confirm-summary');
+        summary.innerHTML = '';
+        var rows = [
+          ['Name', data.name],
+          ['Phone', data.phone],
+          ['Date', dateStr],
+          ['Time', data.time],
+          ['Guests', data.guests],
+          ['Occasion', occasionLabel],
+          ['Event / note', data.event]
+        ];
+        rows.forEach(function (row) {
+          if (!row[1]) return;
+          var dt = document.createElement('dt');
+          dt.textContent = row[0];
+          var dd = document.createElement('dd');
+          dd.textContent = row[1];
+          summary.appendChild(dt);
+          summary.appendChild(dd);
+        });
+
+        $('#confirm-lead').textContent =
+          'Thank you, ' + data.name + '. Your request is ready — send it to us on WhatsApp and we will confirm.';
+        $('#wa-link').href = waUrl;
+
+        form.hidden = true;
+        confirmBox.hidden = false;
+        confirmBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+
+      $('#book-another').addEventListener('click', function () {
+        resetBookingForm();
+        form.elements.name.focus();
+      });
+
+      /* ---------- Event date badges ---------- */
+      // PLACEHOLDER: event dates are generated relative to the visitor's date
+      // (next Friday / next Saturday) for the demo. Replace with real scheduled dates.
+      var WEEKDAYS = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+
+      function nextWeekday(target) {
+        var now = new Date();
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var diff = (target - d.getDay() + 7) % 7;
+        if (diff === 0) diff = 7;
+        d.setDate(d.getDate() + diff);
+        return d;
+      }
+
+      $$('.date-badge[data-weekend]').forEach(function (badge) {
+        var key = badge.dataset.weekend;
+        if (!(key in WEEKDAYS)) return;
+        var date = nextWeekday(WEEKDAYS[key]);
+        var day = document.createElement('span');
+        day.className = 'date-day';
+        day.textContent = String(date.getDate());
+        var month = document.createElement('span');
+        month.className = 'date-month';
+        month.textContent = date.toLocaleDateString('en-GB', { month: 'short' });
+        badge.innerHTML = '';
+        badge.appendChild(day);
+        badge.appendChild(month);
+        badge.setAttribute('title', date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }));
+      });
+
+      /* ---------- Scroll reveal ---------- */
+      var revealIO = null;
+      var revealEls = $$('.reveal');
+
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        revealIO = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealEls.forEach(function (el) { revealIO.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      /* ---------- Broken image fallback ---------- */
+      $$('img').forEach(function (img) {
+        if (!img.getAttribute('src')) return;
+        function hideBroken() { img.style.visibility = 'hidden'; }
+        if (img.complete && img.naturalWidth === 0) hideBroken();
+        img.addEventListener('error', hideBroken);
+      });
+
+      /* ---------- Init ---------- */
+      var yearEl = $('#year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      setDateMin();
+
+      function initRoute() {
+        var r = getRoute();
+        if (r) showPage(r.page, r.params);
+        else showPage('home', new URLSearchParams());
+      }
+
+      initRoute();
+      updateHeader();
+    })();
+  </script>
+</body>
+</html>
